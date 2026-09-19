@@ -5,16 +5,20 @@ import { useNavigate } from "react-router-dom";
 
 function Result() {
   const navigate = useNavigate();
-  const [result, setResult] = useState(null);
+  const [result] = useState(() => {
+    try {
+      const stored = sessionStorage.getItem("arivuLastResult");
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      return null;
+    }
+  });
 
   useEffect(() => {
-    const r = sessionStorage.getItem("arivuLastResult");
-    if (!r) {
+    if (!result) {
       navigate("/login");
-      return;
     }
-    setResult(JSON.parse(r));
-  }, [navigate]);
+  }, [navigate, result]);
 
   if (!result) {
     return null;

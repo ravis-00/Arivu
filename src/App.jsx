@@ -1,6 +1,6 @@
 // src/App.jsx
 import { useState } from "react";
-import { Routes, Route, useNavigate } from "react-router-dom";
+import { Navigate, Routes, Route, useNavigate } from "react-router-dom";
 
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
@@ -9,6 +9,12 @@ import Result from "./pages/Result.jsx";
 import Certificate from "./pages/Certificate.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import VerifyCertificate from "./pages/VerifyCertificate.jsx";
+import V2AssessmentSetup from "./pages/V2AssessmentSetup.jsx";
+import V2Quiz from "./pages/V2Quiz.jsx";
+import V2Result from "./pages/V2Result.jsx";
+import V2Certificate from "./pages/V2Certificate.jsx";
+import V2VerifyCertificate from "./pages/V2VerifyCertificate.jsx";
+import V2Dashboard from "./pages/V2Dashboard.jsx";
 
 /** Top bar shown on all pages */
 function Topbar() {
@@ -242,8 +248,21 @@ function App() {
           <Route path="/certificate" element={<Certificate />} />
           <Route path="/verify" element={<VerifyCertificate />} />
 
-          {/* Summary dashboard */}
-          <Route path="/dashboard" element={<Dashboard />} />
+          {/* V2 participant journey - development preview */}
+          <Route path="/assessment" element={<V2AssessmentSetup />} />
+          <Route path="/assessment/quiz" element={<V2Quiz />} />
+          <Route path="/assessment/result" element={<V2Result />} />
+          <Route path="/assessment/certificate" element={<V2Certificate />} />
+          <Route path="/verify-v2" element={<V2VerifyCertificate />} />
+          {/* Unified dashboard is the primary dashboard. */}
+          <Route path="/dashboard" element={<V2Dashboard />} />
+          <Route path="/dashboard-v2" element={<Navigate to="/dashboard" replace />} />
+
+          {/* Retained temporarily for comparison/support only. */}
+          <Route path="/dashboard-legacy" element={<Dashboard />} />
+
+          {/* Return unknown URLs to the application entry page. */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </div>

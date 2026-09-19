@@ -1,6 +1,6 @@
 // src/pages/Certificate.jsx
 import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import QRCode from "react-qr-code";
 
 function formatDate(value) {
@@ -77,9 +77,7 @@ function Certificate() {
   const locationHook = useLocation();
   const navigate = useNavigate();
 
-  const [result, setResult] = useState(null);
-
-  useEffect(() => {
+  const result = useMemo(() => {
     let res = locationHook.state || null;
 
     if (!res) {
@@ -93,7 +91,7 @@ function Certificate() {
       }
     }
 
-    setResult(res || null);
+    return res || null;
   }, [locationHook.state]);
 
   const handlePrint = () => {
@@ -141,7 +139,7 @@ function Certificate() {
   const assessmentTitle = getAssessmentTitle(programmeTitle);
   const verificationId = result?.certificateNumber || certificateId;
 
-  const verificationUrl = `https://arivu-process-awareness.netlify.app/verify?id=${encodeURIComponent(
+  const verificationUrl = `${window.location.origin}/verify?id=${encodeURIComponent(
     verificationId
   )}`;
 

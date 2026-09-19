@@ -1,13 +1,19 @@
 // src/api.js
 
-const BASE_URL =
-  "https://script.google.com/macros/s/AKfycbxlIIPCz4j0FGWJwB68p53EtU7KbqTScLyec3zTHXZU0WzioyvFFitl56eVZumb3DNeXg/exec";
+// Verified Arivu V2 development deployment. It contains both the preserved
+// legacy routes and the new V2 routes for local/UAT regression testing.
+const DEV_BASE_URL =
+  "https://script.google.com/macros/s/AKfycbx_TdtzDfDMLDZ-fmG08KXESJXjRgfFlncUocAbtOECsyq3LBKHukDQTmRng9EfVT183A/exec";
+
+const LEGACY_BASE_URL = DEV_BASE_URL;
+const V2_BASE_URL = DEV_BASE_URL;
+let dashboardSummaryRequest = null;
 
 /**
  * Small helper to build a URL with query params (for GET)
  */
-function buildUrl(params) {
-  const url = new URL(BASE_URL);
+function buildUrl(params, baseUrl = LEGACY_BASE_URL) {
+  const url = new URL(baseUrl);
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") {
       url.searchParams.append(key, String(value));
@@ -21,9 +27,11 @@ function buildUrl(params) {
 /**
  * Generic GET helper – expects JSON response from Apps Script.
  */
-async function getJson(urlOrParams) {
+async function getJson(urlOrParams, baseUrl = LEGACY_BASE_URL) {
   const url =
-    typeof urlOrParams === "string" ? urlOrParams : buildUrl(urlOrParams);
+    typeof urlOrParams === "string"
+      ? urlOrParams
+      : buildUrl(urlOrParams, baseUrl);
 
   const res = await fetch(url);
   if (!res.ok) {
@@ -42,8 +50,8 @@ async function getJson(urlOrParams) {
  * This avoids a CORS preflight (OPTIONS) call, and Apps Script
  * can still read the body using e.postData.contents.
  */
-async function postJson(data) {
-  const res = await fetch(BASE_URL, {
+async function postJson(data, baseUrl = LEGACY_BASE_URL) {
+  const res = await fetch(baseUrl, {
     method: "POST",
     body: JSON.stringify(data),
   });
@@ -102,4 +110,72 @@ export async function verifyCertificate(certificateId) {
     action: "verifyCertificate",
     certificateId,
   });
+}
+
+// ---- V2 API functions ----
+
+// Active V2 Prakalpas, locations, roles, tests and eligibility rules.
+export async function fetchV2AssessmentSetup() {
+  return getJson({ action: "getV2AssessmentSetup" }, V2_BASE_URL);
+}
+
+// Creates the attempt and returns participant-safe questions.
+export async function startV2Assessment(payload) {
+  return postJson(
+    {
+      action: "startV2Assessment",
+      ...payload,
+    },
+    V2_BASE_URL
+  );
+}
+
+// Submits selected option codes for server-side scoring.
+export async function submitV2Assessment(attemptId, answers) {
+  return postJson(
+    {
+      action: "submitV2Assessment",
+      attemptId,
+      answers,
+    },
+    V2_BASE_URL
+  );
+}
+
+// Issues or retrieves the certificate for a passed attempt.
+export async function issueV2Certificate(attemptId) {
+  return postJson(
+    {
+      action: "issueV2Certificate",
+      attemptId,
+    },
+    V2_BASE_URL
+  );
+}
+
+// Verifies a V2 certificate using its opaque verification token.
+export async function verifyV2Certificate(token) {
+  return getJson(
+    {
+      action: "verifyV2Certificate",
+      token,
+    },
+    V2_BASE_URL
+  );
+}
+
+// Aggregate-only V2 operational dashboard.
+export async function fetchV2DashboardSummary(forceRefresh = false) {
+  if (!dashboardSummaryRequest) {
+    dashboardSummaryRequest = getJson(
+      {
+        action: "getV2DashboardSummary",
+        forceRefresh: forceRefresh ? "1" : undefined,
+      },
+      V2_BASE_URL
+    ).finally(() => {
+      dashboardSummaryRequest = null;
+    });
+  }
+  return dashboardSummaryRequest;
 }

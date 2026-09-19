@@ -44,7 +44,7 @@ function Landing() {
     }
 
     localStorage.setItem("userType", isRVKStaff === "YES" ? "RVK" : "GENERAL");
-    navigate("/login");
+    navigate("/assessment");
   };
 
   return (

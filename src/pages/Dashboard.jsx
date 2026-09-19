@@ -33,7 +33,7 @@ function Dashboard() {
     loadDashboard();
   }, []);
 
-  const rows = summary?.rows || [];
+  const rows = useMemo(() => summary?.rows || [], [summary]);
 
   const rvkRows = useMemo(() => {
     return rows.filter((r) =>
