@@ -1202,3 +1202,47 @@ nav a + a {
       rgba(245, 244, 240, 0.0) 65%);
   background-blend-mode: soft-light;
 }
+
+.certificate-name {
+  max-width: 100%;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 520px) {
+  .certificate-page {
+    padding: 12px 6px;
+  }
+
+  .certificate-frame {
+    padding: 8px;
+    border-width: 5px;
+    border-radius: 10px;
+  }
+
+  .certificate-inner {
+    padding: 24px 12px;
+  }
+
+  .certificate-title {
+    font-size: 24px;
+    line-height: 1.35;
+    letter-spacing: 1.5px;
+  }
+
+  .certificate-name {
+    font-size: clamp(26px, 9vw, 34px);
+    letter-spacing: 0.2px;
+  }
+
+  .certificate-details {
+    font-size: 13px;
+  }
+
+  .certificate-body {
+    text-align: left;
+    line-height: 1.55;
+    font-size: 14px;
+  }
+}
