@@ -9,3 +9,21 @@
 @media print{body:has(.bilingual-certificate),body:has(.bilingual-certificate) #root,body:has(.bilingual-certificate) #root>div{min-height:0!important;background:white!important}body:has(.bilingual-certificate) .arivu-main{padding:0!important;flex:none!important}.bilingual-certificate{padding:0!important;display:block;background:white}.bilingual-certificate .certificate-toolbar{display:none!important}.bilingual-certificate .certificate-wrapper{width:100%;max-width:none;animation:none!important;opacity:1!important;transform:none!important}.bilingual-certificate .certificate-frame{page:arivuBilingualCertificate;box-sizing:border-box;break-inside:avoid;border:6px double #ea580c!important;padding:10px}.bilingual-certificate .certificate-inner{padding:16px 22px;border-color:#f97316!important}.bilingual-certificate,.bilingual-certificate *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.bilingual-certificate .certificate-footer-row{grid-template-columns:1fr 1.2fr .7fr}.bilingual-certificate .certificate-name{font-size:28px}.bilingual-certificate .certificate-body,.bilingual-certificate .certificate-details{font-size:11px}.bilingual-certificate .certificate-title{font-size:21px}.bilingual-certificate .certificate-title .bi>[lang='kn']{font-size:20px}}
 
 .bilingual-ui{font-family:system-ui,"Arivu Kannada","Nirmala UI",sans-serif}
+
+/* iPhone/iPad: use native fonts for Kannada */
+@supports (-webkit-touch-callout: none) {
+  .bi > [lang="kn"],
+  [lang="kn"],
+  .bilingual-ui,
+  .bilingual-ui input,
+  .bilingual-ui select,
+  .bilingual-ui textarea {
+    font-family: system-ui, sans-serif;
+  }
+
+  .bi > [lang="kn"],
+  [lang="kn"] {
+    line-height: 1.7;
+    letter-spacing: normal;
+  }
+}
