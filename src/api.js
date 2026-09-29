@@ -1,3 +1,4 @@
+import { submitWithRecovery } from "./lib/submitWithRecovery";
 // src/api.js
 
 // Verified Arivu V2 development deployment. It contains both the preserved
@@ -115,8 +116,31 @@ export async function verifyCertificate(certificateId) {
 // ---- V2 API functions ----
 
 // Active V2 Prakalpas, locations, roles, tests and eligibility rules.
+let assessmentSetupRequest = null;
+let assessmentSetupCache = null;
+const ASSESSMENT_SETUP_CACHE_MS = 60000;
+
 export async function fetchV2AssessmentSetup() {
-  return getJson({ action: "getV2AssessmentSetup" }, V2_BASE_URL);
+  if (assessmentSetupCache && Date.now() < assessmentSetupCache.expiresAt) {
+    return JSON.parse(JSON.stringify(assessmentSetupCache.data));
+  }
+  if (!assessmentSetupRequest) {
+    assessmentSetupRequest = getJson(
+      { action: "getV2AssessmentSetup" }, V2_BASE_URL
+    ).then((response) => {
+      if (response.status === "ok") {
+        assessmentSetupCache = {
+          data: response,
+          expiresAt: Date.now() + ASSESSMENT_SETUP_CACHE_MS,
+        };
+      }
+      return response;
+    }).finally(() => {
+      assessmentSetupRequest = null;
+    });
+  }
+  const response = await assessmentSetupRequest;
+  return JSON.parse(JSON.stringify(response));
 }
 
 // Creates the attempt and returns participant-safe questions.
@@ -131,15 +155,8 @@ export async function startV2Assessment(payload) {
 }
 
 // Submits selected option codes for server-side scoring.
-export async function submitV2Assessment(attemptId, answers) {
-  return postJson(
-    {
-      action: "submitV2Assessment",
-      attemptId,
-      answers,
-    },
-    V2_BASE_URL
-  );
+export async function submitV2Assessment(attemptId, answers, onRecovery) {
+  return submitWithRecovery(V2_BASE_URL, attemptId, answers, onRecovery);
 }
 
 // Issues or retrieves the certificate for a passed attempt.

@@ -1,3 +1,4 @@
+import { Bi, label, testKannada, errorKannada } from "../i18n/bilingual";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { fetchV2AssessmentSetup, startV2Assessment } from "../api";
@@ -11,6 +12,7 @@ function matchesScope(rule, prakalpaId, locationId, roleId = "") {
 
 function V2AssessmentSetup() {
   const navigate = useNavigate();
+  const bilingual = true;
   const [setup, setSetup] = useState(null);
   const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState(false);
@@ -23,6 +25,7 @@ function V2AssessmentSetup() {
   const [participantName, setParticipantName] = useState("");
   const [participantId, setParticipantId] = useState("");
   const [consentGiven, setConsentGiven] = useState(false);
+  const [setupResponses, setSetupResponses] = useState({});
 
   useEffect(() => {
     let cancelled = false;
@@ -37,7 +40,22 @@ function V2AssessmentSetup() {
           return;
         }
 
-        setSetup(response);
+        const isRVKStaff = localStorage.getItem("userType") === "RVK";
+
+const allowedPrakalpas = isRVKStaff
+  ? response.prakalpas.filter(
+      (item) => item.prakalpaCode === "RVK"
+    )
+  : response.prakalpas;
+
+setSetup({
+  ...response,
+  prakalpas: allowedPrakalpas,
+});
+
+if (isRVKStaff && allowedPrakalpas.length === 1) {
+  setPrakalpaId(allowedPrakalpas[0].prakalpaId);
+}
       } catch (loadError) {
         if (cancelled) return;
         console.error("V2 assessment setup error:", loadError);
@@ -104,15 +122,38 @@ function V2AssessmentSetup() {
   );
   const selectedRole = roles.find((item) => item.roleId === roleId);
   const selectedTest = tests.find((item) => item.testId === testId);
+  const setupFields = selectedTest?.setupFields || [];
 
   async function handleConfirm(event) {
     event.preventDefault();
+    if (starting) return;
     setError("");
 
     if (!prakalpaId) return setError("Please select a Prakalpa.");
     if (!locationId) return setError("Please select a location.");
     if (!roleId) return setError("Please select your role.");
     if (!testId) return setError("Please select an assessment.");
+    if (!selectedPrakalpa || !selectedLocation || !selectedRole || !selectedTest) {
+      return setError("Please select an available location, role and assessment.");
+    }
+    const normalizedSetupResponses = {};
+    for (const field of setupFields) {
+      if (field.fieldType !== "BOOLEAN" || !field.yesValue || !field.noValue ||
+          field.yesValue === field.noValue) {
+        return setError("This assessment's setup is unavailable. Please contact the administrator.");
+      }
+      const value = setupResponses[field.fieldCode] || "";
+      if (!value) {
+        if (field.required) {
+          return setError(`Please select an answer: ${field.labelEn || field.fieldCode}`);
+        }
+        continue;
+      }
+      if (value !== field.yesValue && value !== field.noValue) {
+        return setError("Please select a valid assessment setup answer.");
+      }
+      normalizedSetupResponses[field.fieldCode] = value;
+    }
     if (!participantName.trim()) return setError("Please enter your full name.");
     if (!participantId.trim()) {
       return setError("Please enter your Employee ID / Mobile Number.");
@@ -133,6 +174,7 @@ function V2AssessmentSetup() {
       roleName: selectedRole.roleName,
       testId,
       test: selectedTest,
+      setupResponses: normalizedSetupResponses,
     };
 
     setStarting(true);
@@ -144,6 +186,7 @@ function V2AssessmentSetup() {
         locationId: selection.locationId,
         roleId: selection.roleId,
         testId: selection.testId,
+        setupResponses: selection.setupResponses,
       });
 
       if (
@@ -182,6 +225,24 @@ function V2AssessmentSetup() {
         sessionStorage.removeItem("arivuV2Answers");
         sessionStorage.removeItem("arivuV2Result");
         navigate("/result");
+        return;
+      }
+
+      if (response.status === "ok" && response.outcome === "EXISTING_V2_PASS") {
+        const recovered = response.result;
+        if (!recovered?.session || !recovered?.submission?.attemptId ||
+            recovered.submission.passed !== true ||
+            recovered.session.testId !== selection.testId ||
+            String(recovered.session.participantId).trim().toUpperCase() !==
+              selection.participantId.trim().toUpperCase()) {
+          setError("The previous result could not be loaded. Please contact the administrator.");
+          return;
+        }
+        sessionStorage.setItem("arivuV2Result", JSON.stringify(recovered));
+        sessionStorage.removeItem("arivuV2Session");
+        sessionStorage.removeItem("arivuV2Answers");
+        sessionStorage.removeItem("arivuV2Certificate");
+        navigate("/assessment/result");
         return;
       }
 
@@ -232,28 +293,26 @@ function V2AssessmentSetup() {
 
   if (loading) {
     return (
-      <div className="page-container">
+      <div className="page-container bilingual-ui">
         <div className="card login-card">
-          <h2>Assessment Setup</h2>
-          <p>Loading available assessments…</p>
+          <h2><Bi en="Assessment Setup" enabled={bilingual} /></h2>
+          <p><Bi en="Loading available assessments…" enabled={bilingual} /></p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="page-container">
+    <div className="page-container bilingual-ui">
       <div className="card login-card">
-        <h2>Assessment Setup</h2>
-        <p>
-          Select your Prakalpa, location, role and eligible assessment.
-        </p>
+        <h2><Bi en="Assessment Setup" enabled={bilingual} /></h2>
+        <p><Bi en="Select your Prakalpa, location, role and eligible assessment." enabled={bilingual} /></p>
 
-        {error && <div className="error-banner">{error}</div>}
+        {error && <div className="error-banner" role="alert"><Bi en={error} kn={errorKannada(error)} enabled={bilingual} /></div>}
         {setup && (
-          <form onSubmit={handleConfirm}>
+          <form onSubmit={handleConfirm} noValidate>
             <div className="form-group">
-              <label htmlFor="v2-prakalpa">Prakalpa</label>
+              <label htmlFor="v2-prakalpa"><Bi en="Prakalpa" enabled={bilingual} /></label>
               <select
                 id="v2-prakalpa"
                 value={prakalpaId}
@@ -262,19 +321,20 @@ function V2AssessmentSetup() {
                   setLocationId("");
                   setRoleId("");
                   setTestId("");
+                  setSetupResponses({});
                 }}
               >
-                <option value="">Select Prakalpa</option>
+                <option value="">{label("Select Prakalpa", bilingual)}</option>
                 {setup.prakalpas.map((item) => (
                   <option key={item.prakalpaId} value={item.prakalpaId}>
-                    {item.prakalpaName}
+                    {label(item.prakalpaName)}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="form-group">
-              <label htmlFor="v2-location">Location</label>
+              <label htmlFor="v2-location"><Bi en="Location" enabled={bilingual} /></label>
               <select
                 id="v2-location"
                 value={locationId}
@@ -283,19 +343,20 @@ function V2AssessmentSetup() {
                   setLocationId(event.target.value);
                   setRoleId("");
                   setTestId("");
+                  setSetupResponses({});
                 }}
               >
-                <option value="">Select Location</option>
+                <option value="">{label("Select Location", bilingual)}</option>
                 {locations.map((item) => (
                   <option key={item.locationId} value={item.locationId}>
-                    {item.locationName}
+                    {label(item.locationName)}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="form-group">
-              <label htmlFor="v2-role">Role</label>
+              <label htmlFor="v2-role"><Bi en="Role" enabled={bilingual} /></label>
               <select
                 id="v2-role"
                 value={roleId}
@@ -303,29 +364,38 @@ function V2AssessmentSetup() {
                 onChange={(event) => {
                   setRoleId(event.target.value);
                   setTestId("");
+                  setSetupResponses({});
                 }}
               >
-                <option value="">Select Role</option>
+                <option value="">{label("Select Role", bilingual)}</option>
                 {roles.map((item) => (
                   <option key={item.roleId} value={item.roleId}>
-                    {item.roleName}
+                    {label(
+  item.roleName === "Internal Auditor"
+    ? "Internal Quality and Systems Auditor"
+    : item.roleName
+)}
                   </option>
                 ))}
               </select>
             </div>
 
             <div className="form-group">
-              <label htmlFor="v2-test">Assessment</label>
+              <label htmlFor="v2-test"><Bi en="Assessment" enabled={bilingual} /></label>
               <select
                 id="v2-test"
                 value={testId}
                 disabled={!roleId}
-                onChange={(event) => setTestId(event.target.value)}
+                onChange={(event) => {
+                  setTestId(event.target.value);
+                  setSetupResponses({});
+                  setError("");
+                }}
               >
-                <option value="">Select Assessment</option>
+                <option value="">{label("Select Assessment", bilingual)}</option>
                 {tests.map((item) => (
                   <option key={item.testId} value={item.testId}>
-                    {item.displayName}
+                    {label(item.displayName, true, testKannada(item, item.displayName))}
                   </option>
                 ))}
               </select>
@@ -333,34 +403,59 @@ function V2AssessmentSetup() {
 
             {selectedTest && (
               <div className="assessment-summary">
-                <strong>{selectedTest.displayName}</strong>
-                <span>
-                  {selectedTest.totalQuestions} questions · {selectedTest.durationMinutes} minutes · {selectedTest.passPercentage}% pass mark
-                </span>
+                <strong><Bi en={selectedTest.displayName} kn={testKannada(selectedTest, selectedTest.displayName)} /></strong>
+                <span><Bi en={`${selectedTest.totalQuestions} questions · ${selectedTest.durationMinutes} minutes · ${selectedTest.passPercentage}% pass mark`} kn={`${selectedTest.totalQuestions} ಪ್ರಶ್ನೆಗಳು · ${selectedTest.durationMinutes} ನಿಮಿಷಗಳು · ಉತ್ತೀರ್ಣತೆಗೆ ${selectedTest.passPercentage}%`} /></span>
               </div>
             )}
 
+            {setupFields.map((field) => (
+              <div className="form-group" key={field.fieldCode}>
+                <label htmlFor={`v2-setup-${field.fieldCode}`}>
+                  <Bi en={field.labelEn || field.fieldCode} kn={field.labelKn || ""} />{field.required ? " *" : ""}
+                </label>
+                <select
+                  id={`v2-setup-${field.fieldCode}`}
+                  value={setupResponses[field.fieldCode] || ""}
+                  required={Boolean(field.required)}
+                  disabled={starting}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setSetupResponses((current) => ({
+                      ...current, [field.fieldCode]: value,
+                    }));
+                    setError("");
+                  }}
+                >
+                  <option value="">{label("Select an answer")}</option>
+                  <option value={field.yesValue}>
+                    {label("Yes", true, field.yesLabelKn || "ಹೌದು")}
+                  </option>
+                  <option value={field.noValue}>
+                    {label("No", true, field.noLabelKn || "ಇಲ್ಲ")}
+                  </option>
+                </select>
+              </div>
+            ))}
+
             <div className="form-group">
-              <label htmlFor="v2-participant-name">Full Name</label>
+              <label htmlFor="v2-participant-name"><Bi en="Full Name" enabled={bilingual} /></label>
               <input
                 id="v2-participant-name"
                 type="text"
                 value={participantName}
                 onChange={(event) => setParticipantName(event.target.value)}
-                placeholder="Enter your full name"
+                placeholder={label("Enter your full name")}
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="v2-participant-id">
-                Employee ID / Mobile Number
-              </label>
+              <label htmlFor="v2-participant-id"><Bi en="Employee ID / Mobile Number" enabled={bilingual} /></label>
               <input
                 id="v2-participant-id"
                 type="text"
                 value={participantId}
                 onChange={(event) => setParticipantId(event.target.value)}
-                placeholder="Enter Employee ID or Mobile Number"
+                placeholder={label("Enter Employee ID or Mobile Number")}
               />
             </div>
 
@@ -370,10 +465,7 @@ function V2AssessmentSetup() {
                 checked={consentGiven}
                 onChange={(event) => setConsentGiven(event.target.checked)}
               />
-              <span>
-                I confirm that the details entered are correct and consent to
-                their use for assessment and certificate generation.
-              </span>
+              <span><Bi en="I confirm that the details entered are correct and consent to their use for assessment and certificate generation." enabled={bilingual} /></span>
             </label>
 
             <div className="button-row">
@@ -382,7 +474,7 @@ function V2AssessmentSetup() {
                 className="btn btn-primary"
                 disabled={starting}
               >
-                {starting ? "Starting Assessment…" : "Start Assessment"}
+                <Bi en={starting ? "Starting Assessment…" : "Start Assessment"} />
               </button>
             </div>
           </form>

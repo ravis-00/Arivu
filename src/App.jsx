@@ -1,3 +1,4 @@
+import { Bi, label } from "./i18n/bilingual";
 // src/App.jsx
 import { useState } from "react";
 import { Navigate, Routes, Route, useNavigate } from "react-router-dom";
@@ -37,7 +38,7 @@ function Topbar() {
         position: "sticky",
         top: 0,
         zIndex: 20,
-        height: 64,
+        minHeight: 80,
         backgroundColor: "#2c3b5cff", // dark grey
         color: "#f9fafb",
         display: "flex",
@@ -60,7 +61,7 @@ function Topbar() {
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
-          aria-label="Menu"
+          aria-label={label("Menu")} aria-expanded={menuOpen}
           style={{
             height: 36,
             width: 36,
@@ -133,7 +134,7 @@ function Topbar() {
                 cursor: "pointer",
               }}
             >
-              Home
+              <Bi en="Home" />
             </button>
             <button
               type="button"
@@ -149,7 +150,7 @@ function Topbar() {
                 cursor: "pointer",
               }}
             >
-              Dashboard
+              <Bi en="Dashboard" />
             </button>
           </div>
         )}
@@ -172,9 +173,9 @@ function Topbar() {
             style={{ height: 32 }}
           />
           <div style={{ textAlign: "left" }}>
-            <div style={{ fontWeight: 700, fontSize: 18 }}>ಅರಿವು</div>
+            <div lang="kn" style={{ fontWeight: 700, fontSize: 18 }}>ಅರಿವು</div>
             <div style={{ fontSize: 11, color: "#d1d5db" }}>
-              Process Awareness &amp; Certification
+              <Bi en="Process Awareness & Certification" />
             </div>
           </div>
         </div>
@@ -192,7 +193,7 @@ function Topbar() {
         <button
           type="button"
           onClick={goHome}
-          aria-label="Home"
+          aria-label={label("Home")}
           style={{
             height: 36,
             width: 36,
@@ -238,7 +239,7 @@ function App() {
       <Topbar />
 
       {/* Page content */}
-      <main style={{ padding: "24px 16px", flex: 1 }}>
+      <main className="arivu-main" style={{ padding: "24px 16px", flex: 1 }}>
         <Routes>
           {/* Staff journey */}
           <Route path="/" element={<Landing />} />

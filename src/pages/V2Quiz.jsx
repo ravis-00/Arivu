@@ -1,3 +1,4 @@
+import { Bi, label, isTransport, testKannada, errorKannada } from "../i18n/bilingual";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { submitV2Assessment } from "../api";
@@ -33,8 +34,11 @@ function V2Quiz() {
     return Math.max(0, Math.ceil((stored.deadlineMs - Date.now()) / 1000));
   });
   const submitRef = useRef(null);
+  const submitLock = useRef(false);
+  const [recovering, setRecovering] = useState(false);
 
   const questions = session?.questions || [];
+  const bilingual = isTransport(session);
 
   useEffect(() => {
     if (!session?.attempt?.attemptId || questions.length === 0) {
@@ -69,19 +73,21 @@ function V2Quiz() {
   const answeredCount = Object.keys(answers).length;
 
   async function handleSubmit(autoSubmit = false) {
-    if (submitting) return;
+    if (submitLock.current) return;
 
     const unansweredCount = questions.length - answeredCount;
     if (
       !autoSubmit &&
       unansweredCount > 0 &&
       !window.confirm(
-        `${unansweredCount} question(s) are unanswered. Submit the assessment now?`
+        label(`${unansweredCount} question(s) are unanswered. Submit the assessment now?`, bilingual, `${unansweredCount} ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿಲ್ಲ. ಈಗ ಮೌಲ್ಯಮಾಪನವನ್ನು ಸಲ್ಲಿಸಬೇಕೇ?`)
       )
     ) {
       return;
     }
 
+    submitLock.current = true;
+    setRecovering(false);
     setSubmitting(true);
     setError("");
 
@@ -95,7 +101,8 @@ function V2Quiz() {
 
       const response = await submitV2Assessment(
         session.attempt.attemptId,
-        submittedAnswers
+        submittedAnswers,
+        () => setRecovering(true)
       );
 
       if (response.status !== "ok") {
@@ -110,14 +117,16 @@ function V2Quiz() {
       sessionStorage.removeItem("arivuV2Answers");
 
       if (autoSubmit) {
-        window.alert("Time is over. Your assessment has been submitted.");
+        window.alert(label("Time is over. Your assessment has been submitted.", bilingual));
       }
 
       navigate("/assessment/result", { replace: true });
     } catch (submitError) {
       console.error("Submit V2 assessment error:", submitError);
-      setError("Unable to submit the assessment. Please try again.");
+      setError("Unable to confirm submission. Your answers are retained. Please click Submit Assessment again to retrieve or save this same attempt.");
     } finally {
+      submitLock.current = false;
+      setRecovering(false);
       setSubmitting(false);
     }
   }
@@ -132,21 +141,20 @@ function V2Quiz() {
   }
 
   return (
-    <div className="page-container">
+    <div className={`page-container${bilingual ? " bilingual-ui" : ""}`}>
       <div className="card v2-quiz-card">
         <div className="quiz-header">
           <div>
-            <h2>{session.test.displayName}</h2>
-            <p>
-              Question {currentIndex + 1} of {questions.length} · Answered {answeredCount}
-            </p>
+            <h2><Bi en={session.test.displayName} kn={testKannada(session, session.test.displayName)} enabled={bilingual} /></h2>
+            <p><Bi en={`Question ${currentIndex + 1} of ${questions.length} · Answered ${answeredCount}`} kn={`ಪ್ರಶ್ನೆ ${currentIndex + 1} / ${questions.length} · ಉತ್ತರಿಸಿದವು ${answeredCount}`} enabled={bilingual} /></p>
           </div>
-          <div className="timer-pill">{formatTime(timeLeft)}</div>
+          <div className="quiz-time"><div className="timer-caption"><Bi en="Time remaining" enabled={bilingual} /></div><div className="timer-pill">{formatTime(timeLeft)}</div></div>
         </div>
 
-        {error && <div className="error-banner">{error}</div>}
+        {recovering && <div role="status"><Bi en="Checking your saved result. Please wait…" kn="ನಿಮ್ಮ ಉಳಿಸಿದ ಫಲಿತಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಕಾಯಿರಿ…" enabled={bilingual} /></div>}
+        {error && <div className="error-banner" role="alert"><Bi en={error} kn={error.startsWith("Unable to confirm submission") ? "ಸಲ್ಲಿಕೆಯನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ. ಇದೇ ಪ್ರಯತ್ನದ ಫಲಿತಾಂಶವನ್ನು ಪಡೆಯಲು ಅಥವಾ ಉಳಿಸಲು ಮೌಲ್ಯಮಾಪನ ಸಲ್ಲಿಸಿ ಬಟನ್ ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ಒತ್ತಿರಿ." : errorKannada(error)} enabled={bilingual} /></div>}
 
-        <div className="quiz-question">
+        <div className="quiz-question" lang={bilingual ? "kn" : undefined}>
           <h3>{currentQuestion.questionText}</h3>
         </div>
 
@@ -164,10 +172,11 @@ function V2Quiz() {
                   type="radio"
                   name={`question-${currentQuestion.questionId}`}
                   checked={selected}
+                  disabled={submitting}
                   onChange={() => selectOption(option.code)}
                 />
                 <span className="option-code">{option.code}</span>
-                <span className="option-label">{option.text}</span>
+                <span className="option-label" lang={bilingual ? "kn" : undefined}>{option.text}</span>
               </label>
             );
           })}
@@ -179,9 +188,7 @@ function V2Quiz() {
             className="btn btn-secondary"
             disabled={currentIndex === 0 || submitting}
             onClick={() => setCurrentIndex((index) => index - 1)}
-          >
-            Previous
-          </button>
+          ><Bi en="Previous" enabled={bilingual} /></button>
 
           {currentIndex < questions.length - 1 ? (
             <button
@@ -189,9 +196,7 @@ function V2Quiz() {
               className="btn btn-primary"
               disabled={submitting}
               onClick={() => setCurrentIndex((index) => index + 1)}
-            >
-              Next
-            </button>
+            ><Bi en="Next" enabled={bilingual} /></button>
           ) : (
             <button
               type="button"
@@ -199,7 +204,7 @@ function V2Quiz() {
               disabled={submitting}
               onClick={() => handleSubmit(false)}
             >
-              {submitting ? "Submitting…" : "Submit Assessment"}
+              <Bi en={submitting ? "Submitting…" : "Submit Assessment"} enabled={bilingual} />
             </button>
           )}
         </div>

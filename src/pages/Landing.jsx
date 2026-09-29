@@ -1,3 +1,4 @@
+import { Bi, label, errorKannada } from "../i18n/bilingual";
 // src/pages/Landing.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -5,6 +6,7 @@ import Toast from "../components/Toast";
 
 function Landing() {
   const navigate = useNavigate();
+  const bilingual = true;
 
   const [toastMsg, setToastMsg] = useState("");
 
@@ -49,7 +51,7 @@ function Landing() {
 
   return (
     <>
-      <div className="hero-page">
+      <div className="hero-page bilingual-ui">
         <div
           style={{
             maxWidth: "900px",
@@ -67,9 +69,7 @@ function Landing() {
           <h1
             className="fade-in-up-delay-1"
             style={{ fontSize: "32px", marginBottom: "8px" }}
-          >
-            Rashtrotthana Parishat
-          </h1>
+          ><Bi en="Rashtrotthana Parishat" enabled={bilingual} /></h1>
 
           <p
             className="fade-in-up-delay-1"
@@ -78,9 +78,7 @@ function Landing() {
               marginBottom: "4px",
               color: "#2610eeff",
             }}
-          >
-            Quality and Systems are every employee&apos;s responsibility.
-          </p>
+          ><Bi en="Quality and Systems are every employee's responsibility." enabled={bilingual} /></p>
 
           <p
             className="fade-in-up-delay-1"
@@ -89,10 +87,7 @@ function Landing() {
               marginBottom: "32px",
               color: "#4b5563",
             }}
-          >
-            Welcome to the Arivu – Process Awareness &amp; Certification
-            Application.
-          </p>
+          ><Bi en="Welcome to the Arivu – Process Awareness & Certification Application." enabled={bilingual} /></p>
 
           <div
             className="fade-in-up-delay-2"
@@ -126,9 +121,7 @@ function Landing() {
                 />
               </div>
 
-              <h3 style={{ marginBottom: "10px", fontWeight: 600 }}>
-                Process Awareness &amp; Certification
-              </h3>
+              <h3 style={{ marginBottom: "10px", fontWeight: 600 }}><Bi en="Process Awareness & Certification" enabled={bilingual} /></h3>
 
               <p
                 style={{
@@ -137,10 +130,7 @@ function Landing() {
                   lineHeight: 1.6,
                   textAlign: "justify",
                 }}
-              >
-                Helps employees understand their key responsibilities, SOPs, organizational processes, applicable standards, 
-                and the tools and applications used in their work. Staff members who successfully complete the assessment receive a Process Awareness Certification.
-              </p>
+              ><Bi en="Helps employees understand their key responsibilities, SOPs, organizational processes, applicable standards, and the tools and applications used in their work. Staff members who successfully complete the assessment receive a Process Awareness Certification." enabled={bilingual} /></p>
             </div>
 
             <div
@@ -164,9 +154,7 @@ function Landing() {
                 />
               </div>
 
-              <h3 style={{ marginBottom: "10px", fontWeight: 600 }}>
-                Continuous Improvement
-              </h3>
+              <h3 style={{ marginBottom: "10px", fontWeight: 600 }}><Bi en="Continuous Improvement" enabled={bilingual} /></h3>
 
               <p
                 style={{
@@ -175,15 +163,13 @@ function Landing() {
                   lineHeight: 1.6,
                   textAlign: "justify",
                 }}
-              >
-                Helps improve internal quality systems and identify training
-                needs, supporting continuous organizational development.
-              </p>
+              ><Bi en="Helps improve internal quality systems and identify training needs, supporting continuous organizational development." enabled={bilingual} /></p>
             </div>
           </div>
 
           <form
             onSubmit={handleStart}
+            noValidate
             className="fade-in-up-delay-2"
             style={{
               maxWidth: "560px",
@@ -201,9 +187,7 @@ function Landing() {
                 marginBottom: "8px",
                 display: "block",
               }}
-            >
-              Verification Questions
-            </label>
+            ><Bi en="Verification Questions" enabled={bilingual} /></label>
 
             <p
               style={{
@@ -211,10 +195,7 @@ function Landing() {
                 color: "#4b5563",
                 marginBottom: "16px",
               }}
-            >
-              Please answer all required questions to confirm you are an
-              authorized staff member.
-            </p>
+            ><Bi en="Please answer all required questions to confirm you are an authorized staff member." enabled={bilingual} /></p>
 
             <label
               style={{
@@ -222,9 +203,7 @@ function Landing() {
                 marginBottom: "8px",
                 fontWeight: "600",
               }}
-            >
-              Are you working for any of our Rashtrotthana Vidya Kendras?
-            </label>
+            ><Bi en="Are you working for any of our Rashtrotthana Vidya Kendras?" enabled={bilingual} /></label>
 
             <div style={{ display: "flex", gap: "20px", marginBottom: "20px" }}>
               <label>
@@ -235,9 +214,7 @@ function Landing() {
                   checked={isRVKStaff === "YES"}
                   onChange={(e) => setIsRVKStaff(e.target.value)}
                   style={{ marginRight: "6px" }}
-                />
-                Yes
-              </label>
+                /><Bi en="Yes" enabled={bilingual} /></label>
 
               <label>
                 <input
@@ -247,9 +224,7 @@ function Landing() {
                   checked={isRVKStaff === "NO"}
                   onChange={(e) => setIsRVKStaff(e.target.value)}
                   style={{ marginRight: "6px" }}
-                />
-                No
-              </label>
+                /><Bi en="No" enabled={bilingual} /></label>
             </div>
 
             <label
@@ -258,29 +233,11 @@ function Landing() {
                 marginBottom: "6px",
                 fontWeight: "600",
               }}
-            >
-              Vision
-            </label>
-            <select
-              value={visionAnswer}
-              onChange={(e) => setVisionAnswer(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "10px",
-                borderRadius: "6px",
-                border: "1px solid #d1d5db",
-                marginBottom: "20px",
-              }}
-            >
-              <option value="">Select the correct answer</option>
-              <option value="vision">
-                Swastha–Susthira Samajanirmanam is our vision.
-              </option>
-              <option value="wrong1">Our vision is to compete in market.</option>
-              <option value="wrong2">
-                Our vision is to create wealthy society.
-              </option>
-            </select>
+            ><Bi en="Vision" enabled={bilingual} /></label>
+            <fieldset className="entry-choices" aria-label={label("Vision")}>
+<label className="entry-choice"><input type="radio" name="visionAnswer" value="vision" checked={visionAnswer === "vision"} onChange={() => setVisionAnswer("vision")} /><Bi en="Swastha–Susthira Samajanirmanam is our vision." /></label>
+<label className="entry-choice"><input type="radio" name="visionAnswer" value="wrong1" checked={visionAnswer === "wrong1"} onChange={() => setVisionAnswer("wrong1")} /><Bi en="Our vision is to compete in market." /></label>
+<label className="entry-choice"><input type="radio" name="visionAnswer" value="wrong2" checked={visionAnswer === "wrong2"} onChange={() => setVisionAnswer("wrong2")} /><Bi en="Our vision is to create wealthy society." /></label></fieldset>
 
             <label
               style={{
@@ -288,33 +245,11 @@ function Landing() {
                 marginBottom: "6px",
                 fontWeight: "600",
               }}
-            >
-              Mission
-            </label>
-            <select
-              value={missionAnswer}
-              onChange={(e) => setMissionAnswer(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "10px",
-                borderRadius: "6px",
-                border: "1px solid #d1d5db",
-                marginBottom: "20px",
-              }}
-            >
-              <option value="">Select the correct answer</option>
-              <option value="mission">
-                To create models of excellence in all activities and to encourage
-                their widespread adaptation.
-              </option>
-              <option value="wrong3">
-                To support communities by promoting sustainable development and
-                lifelong learning.
-              </option>
-              <option value="wrong4">
-                To deliver quality services through innovation and teamwork only.
-              </option>
-            </select>
+            ><Bi en="Mission" enabled={bilingual} /></label>
+            <fieldset className="entry-choices" aria-label={label("Mission")}>
+<label className="entry-choice"><input type="radio" name="missionAnswer" value="mission" checked={missionAnswer === "mission"} onChange={() => setMissionAnswer("mission")} /><Bi en="To create models of excellence in all activities and to encourage their widespread adaptation." /></label>
+<label className="entry-choice"><input type="radio" name="missionAnswer" value="wrong3" checked={missionAnswer === "wrong3"} onChange={() => setMissionAnswer("wrong3")} /><Bi en="To support communities by promoting sustainable development and lifelong learning." /></label>
+<label className="entry-choice"><input type="radio" name="missionAnswer" value="wrong4" checked={missionAnswer === "wrong4"} onChange={() => setMissionAnswer("wrong4")} /><Bi en="To deliver quality services through innovation and teamwork only." /></label></fieldset>
 
             {isRVKStaff === "YES" && (
               <>
@@ -324,28 +259,12 @@ function Landing() {
                     marginBottom: "6px",
                     fontWeight: "600",
                   }}
-                >
-                  RVK Educational Approach
-                </label>
-                <select
-                  value={rvkQ3Answer}
-                  onChange={(e) => setRvkQ3Answer(e.target.value)}
-                  style={{
-                    width: "100%",
-                    padding: "10px",
-                    borderRadius: "6px",
-                    border: "1px solid #d1d5db",
-                    marginBottom: "20px",
-                  }}
-                >
-                  <option value="">Select the correct answer</option>
-                  <option value="wrong5">Only academic achievement</option>
-                  <option value="wrong6">Competitive ranking focus </option>
-                  <option value="holistic">
-                    Overall development of students through holistic education
-                  </option>
-                  <option value="wrong7">Focus on technology-driven learning only</option>
-                </select>
+                ><Bi en="RVK Educational Approach" enabled={bilingual} /></label>
+                <fieldset className="entry-choices" aria-label={label("RVK Educational Approach")}>
+<label className="entry-choice"><input type="radio" name="rvkQ3Answer" value="wrong5" checked={rvkQ3Answer === "wrong5"} onChange={() => setRvkQ3Answer("wrong5")} /><Bi en="Only academic achievement" /></label>
+<label className="entry-choice"><input type="radio" name="rvkQ3Answer" value="wrong6" checked={rvkQ3Answer === "wrong6"} onChange={() => setRvkQ3Answer("wrong6")} /><Bi en="Competitive ranking focus" /></label>
+<label className="entry-choice"><input type="radio" name="rvkQ3Answer" value="holistic" checked={rvkQ3Answer === "holistic"} onChange={() => setRvkQ3Answer("holistic")} /><Bi en="Overall development of students through holistic education" /></label>
+<label className="entry-choice"><input type="radio" name="rvkQ3Answer" value="wrong7" checked={rvkQ3Answer === "wrong7"} onChange={() => setRvkQ3Answer("wrong7")} /><Bi en="Focus on technology-driven learning only" /></label></fieldset>
 
                 <label
                   style={{
@@ -353,37 +272,16 @@ function Landing() {
                     marginBottom: "6px",
                     fontWeight: "600",
                   }}
-                >
-                  RVK Values
-                </label>
-                <select
-                  value={rvkQ4Answer}
-                  onChange={(e) => setRvkQ4Answer(e.target.value)}
-                  style={{
-                    width: "100%",
-                    padding: "10px",
-                    borderRadius: "6px",
-                    border: "1px solid #d1d5db",
-                    marginBottom: "20px",
-                  }}
-                >
-                  <option value="">Select the correct answer</option>
-                  <option value="wrong8">Global professional corporate culture </option>
-                  <option value="wrong9">
-                    Excellent western educational practices
-                  </option>
-                  <option value="wrong10">Examination shortcuts</option>
-                  <option value="bharatiya_values">
-                    Traditional, social and cultural values rooted in Bharatiya
-                    heritage
-                  </option>
-                </select>
+                ><Bi en="RVK Values" enabled={bilingual} /></label>
+                <fieldset className="entry-choices" aria-label={label("RVK Values")}>
+<label className="entry-choice"><input type="radio" name="rvkQ4Answer" value="wrong8" checked={rvkQ4Answer === "wrong8"} onChange={() => setRvkQ4Answer("wrong8")} /><Bi en="Global professional corporate culture" /></label>
+<label className="entry-choice"><input type="radio" name="rvkQ4Answer" value="wrong9" checked={rvkQ4Answer === "wrong9"} onChange={() => setRvkQ4Answer("wrong9")} /><Bi en="Excellent western educational practices" /></label>
+<label className="entry-choice"><input type="radio" name="rvkQ4Answer" value="wrong10" checked={rvkQ4Answer === "wrong10"} onChange={() => setRvkQ4Answer("wrong10")} /><Bi en="Examination shortcuts" /></label>
+<label className="entry-choice"><input type="radio" name="rvkQ4Answer" value="bharatiya_values" checked={rvkQ4Answer === "bharatiya_values"} onChange={() => setRvkQ4Answer("bharatiya_values")} /><Bi en="Traditional, social and cultural values rooted in Bharatiya heritage" /></label></fieldset>
               </>
             )}
 
-            <button type="submit" className="btn-orange">
-              Start
-            </button>
+            <button type="submit" className="btn-orange"><Bi en="Start" enabled={bilingual} /></button>
 
             <p
               style={{
@@ -393,9 +291,7 @@ function Landing() {
                 marginTop: "14px",
               }}
             >
-              © {new Date().getFullYear()} Rashtrotthana Parishat. All rights
-              reserved.
-            </p>
+              © {new Date().getFullYear()} {" "}<Bi en="Rashtrotthana Parishat. All rights reserved." enabled={bilingual} /></p>
 
             <p
               style={{
@@ -403,15 +299,12 @@ function Landing() {
                 textAlign: "center",
                 color: "#9ca3af",
               }}
-            >
-              Disclaimer: This application is intended only for authorized staff
-              of Rashtrotthana.
-            </p>
+            ><Bi en="Disclaimer: This application is intended only for authorized staff of Rashtrotthana." enabled={bilingual} /></p>
           </form>
         </div>
       </div>
 
-      {toastMsg && <Toast message={toastMsg} onClose={() => setToastMsg("")} />}
+      {toastMsg && <Toast message={<Bi en={toastMsg} kn={errorKannada(toastMsg)} />} onClose={() => setToastMsg("")} />}
     </>
   );
 }

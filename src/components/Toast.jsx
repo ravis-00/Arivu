@@ -1,7 +1,8 @@
+import { Bi } from "../i18n/bilingual";
 // src/components/Toast.jsx
 export default function Toast({ message, onClose }) {
   return (
-    <div
+    <div role="alert"
       style={{
         position: "fixed",
         top: "22px",
@@ -12,7 +13,8 @@ export default function Toast({ message, onClose }) {
         borderRadius: "8px",
         boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
         zIndex: 9999,
-        minWidth: "260px",
+        width: "min(400px, calc(100vw - 44px))",
+        boxSizing: "border-box",
       }}
     >
       <strong style={{ display: "block", marginBottom: "4px" }}>
@@ -33,7 +35,7 @@ export default function Toast({ message, onClose }) {
             fontWeight: 600,
           }}
         >
-          OK
+          <Bi en="OK" />
         </button>
       </div>
     </div>
