@@ -109,6 +109,7 @@ const errors = {
   'The certificate verification token is missing.': 'ಪ್ರಮಾಣಪತ್ರ ಪರಿಶೀಲನೆಯ ಕೊಂಡಿ ಅಪೂರ್ಣವಾಗಿದೆ.',
   'Certificate not found.': 'ಪ್ರಮಾಣಪತ್ರ ಕಂಡುಬಂದಿಲ್ಲ.',
   'Unable to verify the certificate. Please try again later.': 'ಪ್ರಮಾಣಪತ್ರ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+  'DPDP General Awareness': 'ಡಿಪಿಡಿಪಿ ಸಾಮಾನ್ಯ ತಿಳಿವಳಿಕೆ',
 };
 Object.assign(KN, errors);
 const locationNames = {
@@ -117,6 +118,16 @@ const locationNames = {
   'RVK Srinagar':'ಆರ್‌ವಿಕೆ ಶ್ರೀನಗರ', 'RVK Vijayanagar':'ಆರ್‌ವಿಕೆ ವಿಜಯನಗರ', 'RVK Mangaluru':'ಆರ್‌ವಿಕೆ ಮಂಗಳೂರು',
   'RVK Kalaburagi':'ಆರ್‌ವಿಕೆ ಕಲಬುರಗಿ', 'RVK Sattur':'ಆರ್‌ವಿಕೆ ಸತ್ತೂರು', 'RVK-Ballari':'ಆರ್‌ವಿಕೆ ಬಳ್ಳಾರಿ',
   'RVK-Somanahalli':'ಆರ್‌ವಿಕೆ ಸೋಮನಹಳ್ಳಿ', 'RVK-Kerur':'ಆರ್‌ವಿಕೆ ಕೆರೂರು', 'Bangalore':'ಬೆಂಗಳೂರು', 'Hubli':'ಹುಬ್ಬಳ್ಳಿ',
+  'Prashikshana Bharati': 'ಪ್ರಶಿಕ್ಷಣ ಭಾರತಿ',
+'Tapas & Sadhana': 'ತಪಸ್ ಮತ್ತು ಸಾಧನಾ',
+'Rashtrotthana Mudranalaya': 'ರಾಷ್ಟ್ರೋತ್ಥಾನ ಮುದ್ರಣಾಲಯ',
+'Madhava Srushti - Rashtrotthana Goshala':
+  'ಮಾಧವ ಸೃಷ್ಟಿ - ರಾಷ್ಟ್ರೋತ್ಥಾನ ಗೋಶಾಲೆ',
+'Sahitya': 'ಸಾಹಿತ್ಯ',
+'Rashtrotthana PU College':
+  'ರಾಷ್ಟ್ರೋತ್ಥಾನ ಪದವಿ ಪೂರ್ವ ಕಾಲೇಜು',
+'Samvit': 'ಸಂವಿತ್',
+'Head Office Departments': 'ಪ್ರಧಾನ ಕಚೇರಿ ವಿಭಾಗಗಳು',
 };
 Object.assign(KN, locationNames);
 export function kannada(en) { return KN[String(en ?? '').trim().replace(/\s+/g,' ')] || ''; }

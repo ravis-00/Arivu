@@ -1246,3 +1246,8 @@ nav a + a {
     font-size: 14px;
   }
 }
+  /* DPDP bilingual questions and answer options */
+.v2-quiz-card .quiz-question h3,
+.v2-quiz-card .quiz-options .option-label {
+  white-space: pre-line;
+}
