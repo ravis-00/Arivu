@@ -1,0 +1,643 @@
+/* Arivu approved certificate design. All selectors scoped to certificates.
+   Do not remove existing index.css or bilingual.css. */
+@font-face {
+  font-family: "Arivu Certificate Lato";
+  src: url("/fonts/certificate/Lato-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arivu Certificate Lato";
+  src: url("/fonts/certificate/Lato-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arivu Certificate Kannada";
+  src: url("/fonts/certificate/NotoSansKannada-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0C80-0CFF, U+200C-200D;
+}
+@font-face {
+  font-family: "Arivu Certificate Serif";
+  src: url("/fonts/certificate/LiberationSerif-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Scoped overrides for compatibility with the previous certificate styles. */
+.certificate-page.arivu-cert-page {
+  --arc-ivory: #fffdf8;
+  --arc-navy: #20334c;
+  --arc-gold: #b68b40;
+  --arc-gold-light: #d6c09b;
+  --arc-silver: #d7d9dc;
+  --arc-muted: #735f42;
+  --arc-body: #405064;
+  --arc-saffron: #d46d2b;
+  display: block;
+  padding: 22px 12px 30px;
+  min-height: 0;
+  width: 100%;
+  color: var(--arc-navy);
+  font-family: "Arivu Certificate Lato", "Arivu Certificate Kannada", Arial, sans-serif;
+  font-weight: 400;
+}
+.arivu-cert-page *,
+.arivu-cert-page *::before,
+.arivu-cert-page *::after { box-sizing: border-box; }
+
+.arivu-cert-page [lang="kn"] {
+  font-family: "Arivu Certificate Kannada", "Arivu Certificate Lato", "Nirmala UI", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  line-height: 1.55;
+  font-synthesis: none;
+  text-transform: none;
+}
+
+.arivu-cert-page .arc-toolbar > button {
+  white-space: normal;
+  min-height: 42px;
+  height: auto;
+}
+.arivu-cert-page .arc-toolbar > button span { display: block; }
+.arivu-cert-page .arivu-cert-wrapper {
+  width: 100%;
+  max-width: 1120px;
+  min-width: 0;
+  margin: 0 auto;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+.arivu-cert-page .arc-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 14px;
+}
+
+/* Landscape screen layout: no fixed height and no clipping. */
+.arivu-cert-page .arc-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 24%);
+  align-items: stretch;
+  gap: clamp(14px, 2.2vw, 32px);
+  padding: clamp(18px, 2.6vw, 34px);
+  color: var(--arc-navy);
+  background: var(--arc-ivory);
+  border: 2px solid var(--arc-gold);
+  outline: 1px solid #ddc99f;
+  outline-offset: -7px;
+  border-radius: 0;
+  box-shadow: 0 12px 32px #20334c15;
+  overflow: visible;
+  text-align: left;
+  font-family: "Arivu Certificate Lato", "Arivu Certificate Kannada", Arial, sans-serif;
+  line-height: 1.32;
+  font-synthesis: none;
+}
+.arivu-cert-page .arc-frame::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 5%;
+  width: 80px;
+  height: 5px;
+  right: auto;
+  bottom: auto;
+  border: none;
+  transform: none;
+  background: var(--arc-saffron);
+}
+.arivu-cert-page .arc-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.arivu-cert-page .arc-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid var(--arc-gold-light);
+  padding-bottom: 14px;
+}
+.arivu-cert-page .arc-brand img {
+  width: auto;
+  height: 65px;
+  max-width: 76px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.arivu-cert-page .arc-brand-text {
+  font-size: clamp(19px, 2.3vw, 27px);
+  font-weight: 700;
+}
+.arivu-cert-page .arc-brand-text span,
+.arivu-cert-page .arc-title span,
+.arivu-cert-page .arc-intro span,
+.arivu-cert-page .arc-completion span,
+.arivu-cert-page .arc-field-label span,
+.arivu-cert-page .arc-meta-value span,
+.arivu-cert-page .arc-issuer-name span,
+.arivu-cert-page .arc-disclaimer span,
+.arivu-cert-page .arc-panel-title span,
+.arivu-cert-page .arc-panel-label span,
+.arivu-cert-page .arc-scan span,
+.arivu-cert-page .arc-name span { display: block; }
+.arivu-cert-page .arc-brand-text [lang="kn"] {
+  font-size: .75em;
+  margin-top: 3px;
+}
+.arivu-cert-page .arc-title {
+  font-size: clamp(26px, 3.2vw, 44px);
+  line-height: 1.1;
+  font-weight: 700;
+  text-align: left;
+  color: var(--arc-navy);
+  text-transform: uppercase;
+  margin: 22px 0 15px;
+}
+.arivu-cert-page .arc-title [lang="kn"] {
+  color: #926a34;
+  font-size: .58em;
+  margin-top: 8px;
+}
+.arivu-cert-page .arc-intro {
+  color: var(--arc-body);
+  font-size: clamp(15px, 1.5vw, 19px);
+}
+.arivu-cert-page .arc-intro [lang="kn"] { font-size: .95em; margin-top: 2px; }
+
+.arivu-cert-page .arc-name {
+  color: var(--arc-navy);
+  margin: 12px 0 17px;
+  font-family: "Arivu Certificate Serif", "Arivu Certificate Kannada", Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(34px, 5vw, 63px);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.arivu-cert-page .arc-name [lang="kn"] {
+  font-size: .49em;
+  margin-top: 6px;
+}
+.arivu-cert-page .arc-name::after {
+  content: "";
+  display: block;
+  width: min(65%, 285px);
+  margin-top: 10px;
+  height: 2px;
+  background: linear-gradient(to right, var(--arc-saffron), var(--arc-gold-light));
+}
+.arivu-cert-page .arc-completion {
+  font-size: clamp(15px, 1.6vw, 19px);
+  color: var(--arc-body);
+}
+.arivu-cert-page .arc-completion [lang="kn"] { font-size: .91em; margin-top: 4px; }
+.arivu-cert-page .arc-assessment {
+  margin: 12px 0 19px;
+  min-width: 0;
+}
+.arivu-cert-page .arc-assessment h2 {
+  font-size: clamp(21px, 2.6vw, 33px);
+  font-weight: 700;
+  line-height: 1.17;
+  color: var(--arc-navy);
+  margin: 0;
+}
+.arivu-cert-page .arc-assessment-subtitle {
+  margin-top: 5px;
+  font-size: clamp(14px, 1.4vw, 18px);
+  color: var(--arc-body);
+}
+.arivu-cert-page .arc-assessment-kn {
+  font-size: clamp(17px, 1.8vw, 23px);
+  white-space: pre-line;
+  margin-top: 7px;
+}
+
+.arivu-cert-page .arc-meta {
+  display: grid;
+  grid-template-columns: minmax(0,.87fr) minmax(0,1.3fr) minmax(0,.87fr);
+  gap: 14px;
+  border-top: 1px solid var(--arc-gold-light);
+  border-bottom: 1px solid var(--arc-gold-light);
+  padding: 15px 0;
+}
+.arivu-cert-page .arc-meta-item { min-width: 0; }
+.arivu-cert-page .arc-field-label {
+  color: var(--arc-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .35px;
+}
+.arivu-cert-page .arc-field-label [lang="kn"] {
+  font-size: 12px;
+  margin-top: 3px;
+  letter-spacing: normal;
+}
+.arivu-cert-page .arc-meta-value {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.arivu-cert-page .arc-meta-value [lang="kn"] { font-size: 14px; margin-top: 3px; }
+.arivu-cert-page .arc-issuer-row {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.3fr);
+  align-items: end;
+  gap: 17px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.arivu-cert-page .arc-issuer-name {
+  color: var(--arc-navy);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.arivu-cert-page .arc-issuer-name [lang="kn"] { font-size: 13px; }
+.arivu-cert-page .arc-disclaimer {
+  font-size: 11px;
+  color: var(--arc-body);
+  line-height: 1.45;
+}
+.arivu-cert-page .arc-disclaimer [lang="kn"] { font-size: 11px; margin-top: 3px; }
+
+/* Light silver verification panel; accessible dark text, real QR code. */
+.arivu-cert-page .arc-panel {
+  min-width: 0;
+  background: linear-gradient(100deg, #d4d7db, #eceef0 44%, #d7d9dc);
+  border: 1px solid #afb5bb;
+  outline: 1px solid #aeb4ba;
+  outline-offset: -8px;
+  color: var(--arc-navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  text-align: center;
+  padding: 24px 19px;
+  overflow-wrap: anywhere;
+}
+.arivu-cert-page .arc-seal {
+  display: grid;
+  place-items: center;
+  width: 83px;
+  height: 83px;
+  border: 1px solid #997641;
+  outline: 1px solid #997641;
+  outline-offset: -7px;
+  border-radius: 50%;
+  margin: 0 auto 3px;
+}
+.arivu-cert-page .arc-shield {
+  position: relative;
+  width: 34px;
+  height: 41px;
+  border: 2px solid #92713d;
+  border-radius: 7px 7px 16px 16px;
+}
+.arivu-cert-page .arc-check {
+  width: 17px;
+  height: 9px;
+  border-left: 3px solid #92713d;
+  border-bottom: 3px solid #92713d;
+  position: absolute;
+  top: 10px;
+  left: 7px;
+  transform: rotate(-45deg);
+}
+.arivu-cert-page .arc-panel-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+.arivu-cert-page .arc-panel-title [lang="kn"] { font-size: 15px; margin-top: 4px; }
+.arivu-cert-page .arc-dates {
+  width: 100%;
+  border-top: 1px solid #a6adb4;
+  border-bottom: 1px solid #a6adb4;
+  padding: 15px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.arivu-cert-page .arc-panel-label {
+  color: var(--arc-body);
+  font-size: 13px;
+}
+.arivu-cert-page .arc-panel-label [lang="kn"] { font-size: 12px; margin-top: 2px; }
+.arivu-cert-page .arc-date {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+  line-height: 1.12;
+}
+.arivu-cert-page .arc-verification { width: 100%; min-width: 0; }
+.arivu-cert-page .arc-certificate-id {
+  color: var(--arc-navy);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  margin-top: 7px;
+}
+.arivu-cert-page .arc-qr {
+  width: min(100%, 126px);
+  aspect-ratio: 1;
+  background: white;
+  padding: 9px;
+  margin: 15px auto 9px;
+}
+.arivu-cert-page .arc-qr svg { display: block; width: 100%; height: auto; }
+.arivu-cert-page .arc-scan { font-size: 13px; font-weight: 700; }
+.arivu-cert-page .arc-scan [lang="kn"] { font-size: 12px; margin-top: 2px; }
+
+/* On phones: readable vertical view; printing still uses the landscape rules below. */
+@media screen and (max-width: 740px) {
+  .certificate-page.arivu-cert-page { padding: 12px 7px 24px; }
+  .arivu-cert-page .arc-frame {
+    grid-template-columns: minmax(0,1fr);
+    padding: 22px 18px;
+    gap: 20px;
+  }
+  .arivu-cert-page .arc-content { gap: 0; }
+  .arivu-cert-page .arc-toolbar { justify-content: stretch; }
+  .arivu-cert-page .arc-toolbar > button { flex: 1; font-size: 13px; }
+  .arivu-cert-page .arc-title { font-size: clamp(25px,8vw,36px); }
+  .arivu-cert-page .arc-name { font-size: clamp(37px,10vw,53px); }
+  .arivu-cert-page .arc-meta { grid-template-columns: minmax(0,1fr); gap: 11px; }
+  .arivu-cert-page .arc-issuer-row { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .arivu-cert-page .arc-panel { padding: 23px 22px; }
+  .arivu-cert-page .arc-qr { width: 134px; }
+}
+
+/* Named page limits landscape sizing to this certificate; no global A4 portrait change. */
+@page arivuApprovedCertificate { size: A4 landscape; margin: 6mm; }
+@media print {
+  body:has(.arivu-cert-page) {
+    page: arivuApprovedCertificate;
+    margin: 0 !important; padding: 0 !important;
+    min-height: 0 !important; height: auto !important;
+    background: #fff !important; overflow: visible !important;
+  }
+  body:has(.arivu-cert-page) #root,
+  body:has(.arivu-cert-page) #root > div,
+  body:has(.arivu-cert-page) .arivu-main {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    flex: none !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+  body:has(.arivu-cert-page) header:not(.arc-brand),
+  body:has(.arivu-cert-page) footer,
+  body:has(.arivu-cert-page) nav,
+  body:has(.arivu-cert-page) .arivu-header,
+  body:has(.arivu-cert-page) .arivu-footer,
+  body:has(.arivu-cert-page) .arc-toolbar {
+    display: none !important;
+  }
+  .certificate-page.arivu-cert-page {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white;
+    overflow: visible !important;
+    page: arivuApprovedCertificate;
+  }
+  .arivu-cert-page, .arivu-cert-page * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    visibility: visible !important;
+  }
+  .arivu-cert-page .arivu-cert-wrapper {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    transform: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .arivu-cert-page .arc-frame {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 186mm !important;
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(54mm,24%) !important;
+    gap: 6mm !important;
+    padding: 6mm !important;
+    margin: 0 !important;
+    border: 1pt solid #b68b40 !important;
+    outline: .5pt solid #ddc99f !important;
+    outline-offset: -2mm !important;
+    box-shadow: none !important;
+    position: relative !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: visible !important;
+  }
+  .arivu-cert-page .arc-brand { gap: 3mm; padding-bottom: 3mm; }
+  .arivu-cert-page .arc-brand img { height: 15mm; max-width: 16mm; }
+  .arivu-cert-page .arc-brand-text { font-size: 17pt; }
+  .arivu-cert-page .arc-brand-text [lang="kn"] { font-size: 13pt; }
+  .arivu-cert-page .arc-title { font-size: 27pt; margin: 5mm 0 3mm; }
+  .arivu-cert-page .arc-title [lang="kn"] { font-size: 17pt; margin-top: 1.5mm; }
+  .arivu-cert-page .arc-intro { font-size: 12pt; }
+  .arivu-cert-page .arc-intro [lang="kn"] { font-size: 11pt; }
+  .arivu-cert-page .arc-name { font-size: 38pt; margin: 3mm 0 3mm; }
+  .arivu-cert-page .arc-name [lang="kn"] { font-size: 18pt; }
+  .arivu-cert-page .arc-name::after { margin-top: 2mm; }
+  .arivu-cert-page .arc-completion { font-size: 12pt; }
+  .arivu-cert-page .arc-completion [lang="kn"] { font-size: 11pt; margin-top: 1mm; }
+  .arivu-cert-page .arc-assessment { margin: 3mm 0 3mm; }
+  .arivu-cert-page .arc-assessment h2 { font-size: 20pt; }
+  .arivu-cert-page .arc-assessment-subtitle { font-size: 11pt; margin-top: 1mm; }
+  .arivu-cert-page .arc-assessment-kn { font-size: 14pt; margin-top: 1mm; }
+  .arivu-cert-page .arc-meta {
+    grid-template-columns: minmax(0,.87fr) minmax(0,1.3fr) minmax(0,.87fr);
+    padding: 3mm 0; gap: 3mm;
+  }
+  .arivu-cert-page .arc-field-label { font-size: 8pt; }
+  .arivu-cert-page .arc-field-label [lang="kn"] { font-size: 8pt; }
+  .arivu-cert-page .arc-meta-value { font-size: 11pt; margin-top: 1mm; }
+  .arivu-cert-page .arc-meta-value [lang="kn"] { font-size: 10pt; margin-top: 1mm; }
+  .arivu-cert-page .arc-issuer-row {
+    grid-template-columns: minmax(0,.95fr) minmax(0,1.3fr);
+    padding-top: 3mm; gap: 3mm;
+  }
+  .arivu-cert-page .arc-issuer-name { font-size: 10pt; }
+  .arivu-cert-page .arc-issuer-name [lang="kn"] { font-size: 9pt; }
+  .arivu-cert-page .arc-disclaimer,
+  .arivu-cert-page .arc-disclaimer [lang="kn"] { font-size: 8pt; }
+  .arivu-cert-page .arc-panel { padding: 5mm 4mm; gap: 3mm; }
+  .arivu-cert-page .arc-seal { width: 21mm; height: 21mm; margin-bottom: 1mm; }
+  .arivu-cert-page .arc-panel-title { font-size: 14pt; }
+  .arivu-cert-page .arc-panel-title [lang="kn"] { font-size: 11pt; }
+  .arivu-cert-page .arc-dates { padding: 3mm 0; gap: 4mm; }
+  .arivu-cert-page .arc-panel-label,
+  .arivu-cert-page .arc-panel-label [lang="kn"] { font-size: 9pt; }
+  .arivu-cert-page .arc-date { font-size: 17pt; margin-top: 1.5mm; }
+  .arivu-cert-page .arc-certificate-id { font-size: 9pt; margin-top: 1mm; }
+  .arivu-cert-page .arc-qr { width: 32mm; padding: 2mm; margin: 3mm auto 2mm; }
+  .arivu-cert-page .arc-scan,
+  .arivu-cert-page .arc-scan [lang="kn"] { font-size: 9pt; }
+}
+
+/* Outcome section: the paired columns follow the approved silver mockup.
+   Compact spacing applies only to certificates with configured outcomes. */
+.arivu-cert-page .arc-with-outcomes .arc-brand { padding-bottom: 10px; }
+.arivu-cert-page .arc-with-outcomes .arc-brand img { height: 54px; }
+.arivu-cert-page .arc-with-outcomes .arc-title { margin: 15px 0 10px; }
+.arivu-cert-page .arc-with-outcomes .arc-name { margin: 9px 0 11px; }
+.arivu-cert-page .arc-with-outcomes .arc-name::after { margin-top: 7px; }
+.arivu-cert-page .arc-with-outcomes .arc-assessment { margin: 9px 0 12px; }
+.arivu-cert-page .arc-with-outcomes .arc-meta { padding: 11px 0; }
+.arivu-cert-page .arc-with-outcomes .arc-issuer-row { padding-top: 11px; }
+
+.arivu-cert-page .arc-outcomes {
+  border-top: 1px solid var(--arc-gold-light);
+  padding: 11px 0 12px;
+  color: var(--arc-body);
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.36;
+}
+.arivu-cert-page .arc-outcomes-heading,
+.arivu-cert-page .arc-outcomes-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.arivu-cert-page .arc-outcomes-paired .arc-outcomes-heading,
+.arivu-cert-page .arc-outcomes-paired .arc-outcomes-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.arivu-cert-page .arc-outcomes-heading {
+  color: var(--arc-navy);
+  font-weight: 700;
+  font-size: 16px;
+  padding-bottom: 3px;
+}
+.arivu-cert-page .arc-outcomes-heading [lang="kn"] {
+  color: #926a34;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.arivu-cert-page .arc-outcomes-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.arivu-cert-page .arc-outcomes-row {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arivu-cert-page .arc-outcomes-row > div {
+  min-width: 0;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  overflow-wrap: break-word;
+}
+.arivu-cert-page .arc-outcome-en,
+.arivu-cert-page .arc-outcomes:not(.arc-outcomes-paired) .arc-outcome-kn {
+  position: relative;
+  padding-left: 14px;
+}
+.arivu-cert-page .arc-outcome-en:not(:empty)::before,
+.arivu-cert-page .arc-outcomes:not(.arc-outcomes-paired) .arc-outcome-kn:not(:empty)::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  top: .8em;
+  left: 1px;
+  background: var(--arc-gold);
+}
+.arivu-cert-page .arc-outcomes-paired [lang="kn"] {
+  border-left: 1px solid var(--arc-gold-light);
+  padding-left: 12px;
+  align-self: stretch;
+}
+.arivu-cert-page .arc-outcome-kn { font-size: 14px; line-height: 1.48; }
+
+@media screen and (max-width: 740px) {
+  /* Keep each English outcome with its Kannada translation on a narrow phone. */
+  .arivu-cert-page .arc-outcomes-paired .arc-outcomes-heading,
+  .arivu-cert-page .arc-outcomes-paired .arc-outcomes-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .arivu-cert-page .arc-outcomes-paired [lang="kn"] {
+    border-left: none;
+    padding-left: 14px;
+  }
+  .arivu-cert-page .arc-outcomes-paired .arc-outcomes-heading [lang="kn"] { padding-left: 0; }
+  .arivu-cert-page .arc-outcomes-row { padding: 4px 0; }
+  .arivu-cert-page .arc-outcomes-row > div { padding-top: 3px; padding-bottom: 3px; }
+  .arivu-cert-page .arc-outcomes-row > div:empty { display: none; }
+}
+
+@media print {
+  /* Retain A4 landscape and the silver QR panel; only compact the content
+     that needs to accommodate up to three additional outcomes. */
+  .arivu-cert-page .arc-with-outcomes .arc-brand { padding-bottom: 2mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-brand img { height: 13mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-brand-text { font-size: 16pt; }
+  .arivu-cert-page .arc-with-outcomes .arc-brand-text [lang="kn"] { font-size: 11.5pt; }
+  .arivu-cert-page .arc-with-outcomes .arc-title { font-size: 25pt; margin: 3mm 0 2mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-title [lang="kn"] { font-size: 15pt; margin-top: 1mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-intro { font-size: 11pt; }
+  .arivu-cert-page .arc-with-outcomes .arc-intro [lang="kn"] { font-size: 10pt; }
+  .arivu-cert-page .arc-with-outcomes .arc-name { font-size: 34pt; margin: 2mm 0 2mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-name [lang="kn"] { font-size: 16pt; }
+  .arivu-cert-page .arc-with-outcomes .arc-name::after { margin-top: 1.5mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-completion { font-size: 11pt; }
+  .arivu-cert-page .arc-with-outcomes .arc-completion [lang="kn"] { font-size: 10pt; margin-top: .5mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-assessment { margin: 2mm 0 2mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-assessment h2 { font-size: 19pt; }
+  .arivu-cert-page .arc-with-outcomes .arc-assessment-subtitle { font-size: 10pt; margin-top: .7mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-assessment-kn { font-size: 12pt; margin-top: .7mm; }
+  .arivu-cert-page .arc-outcomes { padding: 2mm 0; font-size: 10pt; line-height: 1.32; }
+  .arivu-cert-page .arc-outcomes-heading { font-size: 11pt; padding-bottom: .5mm; }
+  .arivu-cert-page .arc-outcomes-heading [lang="kn"] { font-size: 11pt; line-height: 1.4; }
+  .arivu-cert-page .arc-outcomes-paired .arc-outcomes-heading,
+  .arivu-cert-page .arc-outcomes-paired .arc-outcomes-row { gap: 2.5mm; }
+  .arivu-cert-page .arc-outcomes-paired [lang="kn"] { padding-left: 2.5mm; }
+  .arivu-cert-page .arc-outcomes-row > div { padding-top: .65mm; padding-bottom: .65mm; }
+  .arivu-cert-page .arc-outcome-en,
+  .arivu-cert-page .arc-outcomes:not(.arc-outcomes-paired) .arc-outcome-kn { padding-left: 3mm; }
+  .arivu-cert-page .arc-outcome-kn { font-size: 10pt; line-height: 1.45; }
+  .arivu-cert-page .arc-with-outcomes .arc-meta { padding: 2mm 0; gap: 2.5mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-meta-value { font-size: 10pt; margin-top: .8mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-meta-value [lang="kn"] { font-size: 9pt; margin-top: .5mm; }
+  .arivu-cert-page .arc-with-outcomes .arc-issuer-row { padding-top: 2mm; gap: 2.5mm; }
+}
